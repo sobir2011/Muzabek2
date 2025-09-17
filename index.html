@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesla - Будущее уже здесь</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff0000;
+            text-shadow: 0 0 20px #ff0000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff0000;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff0000;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-btn {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        /* Light theme styles */
+        .theme-light {
+            background: linear-gradient(135deg, #f0f0f0, #ffffff);
+            color: #333;
+        }
+
+        .theme-light header {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .theme-light .nav-links a {
+            color: #333;
+        }
+
+        .theme-light .hero {
+            background: radial-gradient(circle at center, #ffffff, #f0f0f0);
+        }
+
+        .theme-light .model-card,
+        .theme-light .game-container,
+        .theme-light .contest-container {
+            background: linear-gradient(135deg, #ffffff, #f8f8f8);
+            border: 1px solid #ddd;
+            color: #333;
+        }
+
+        .theme-light .section h2 {
+            color: #ff0000;
+        }
+
+        /* Order Section Styles */
+        .order-container {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            border: 1px solid #333;
+        }
+
+        .car-configurator {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .car-preview {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        .preview-car {
+            font-size: 8rem;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .car-specs {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-top: 1rem;
+        }
+
+        .config-options {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .config-group {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .config-group label {
+            font-weight: bold;
+            color: #ff0000;
+        }
+
+        .config-group select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #555;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .color-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.selected {
+            border-color: #ff0000;
+            transform: scale(1.2);
+        }
+
+        .order-summary {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+        }
+
+        .price-display {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00ff00;
+            margin-left: 1rem;
+        }
+
+        .order-btn {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+        }
+
+        .order-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle at center, #1a1a1a, #000);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff0000, #ffffff, #ff0000);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: slideInUp 1s ease-out 0.6s both;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.5);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Floating Car Animation */
+        .floating-car {
+            position: absolute;
+            top: 50%;
+            right: 10%;
+            font-size: 8rem;
+            animation: float 3s ease-in-out infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #ff0000;
+        }
+
+        /* Models Section */
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .model-card {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .model-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .model-card:hover::before {
+            left: 100%;
+        }
+
+        .model-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.2);
+        }
+
+        .model-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contest Section */
+        .contest-container {
+            background: linear-gradient(135deg, #2a0000, #1a0000);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .contest-timer {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .timer-unit {
+            background: rgba(255, 0, 0, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+
+        .timer-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff0000;
+        }
+
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: #ff0000;
+            background: rgba(255, 0, 0, 0.1);
+        }
+
+        .quiz-option.selected {
+            border-color: #ff0000;
+            background: rgba(255, 0, 0, 0.2);
+        }
+
+        /* Interactive Features */
+        .feature-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotateY(360deg);
+        }
+
+        /* Speed Test Game */
+        .speed-test {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .speed-track {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(90deg, #333, #555);
+            border-radius: 50px;
+            position: relative;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .speed-car {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3rem;
+            transition: left 2s ease-out;
+        }
+
+        .speed-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .speed-btn {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .speed-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+
+        /* Particle Effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ff0000;
+            border-radius: 50%;
+            animation: particle-float 10s linear infinite;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        /* New Games Styles */
+        .game-container {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid #333;
+        }
+
+        .memory-game {
+            text-align: center;
+        }
+
+        .memory-sequence {
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            margin: 1rem 0;
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        .memory-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .memory-btn {
+            background: linear-gradient(45deg, #333, #555);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .memory-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .memory-btn.active {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            transform: scale(1.1);
+        }
+
+        .calculator {
+            text-align: center;
+        }
+
+        .calc-inputs {
+            display: grid;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .calc-inputs label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .calc-inputs input {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #555;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 5px;
+            width: 100px;
+        }
+
+        .calc-result {
+            background: rgba(255, 0, 0, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .virtual-drive {
+            text-align: center;
+        }
+
+        .drive-dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .dashboard-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .dashboard-item span {
+            display: block;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .dashboard-item div {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff0000;
+            margin-top: 0.5rem;
+        }
+
+        .drive-controls {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .drive-btn {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .drive-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .drive-track {
+            height: 100px;
+            background: linear-gradient(90deg, #333, #555);
+            border-radius: 50px;
+            position: relative;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .virtual-car {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            transition: all 0.5s ease;
+        }
+
+        .road-lines {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: repeating-linear-gradient(
+                90deg,
+                white 0px,
+                white 20px,
+                transparent 20px,
+                transparent 40px
+            );
+            animation: roadMove 2s linear infinite;
+        }
+
+        @keyframes roadMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-40px); }
+        }
+
+        .trivia-game {
+            text-align: center;
+        }
+
+        .trivia-question {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .trivia-options {
+            display: grid;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .trivia-option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .trivia-option:hover {
+            border-color: #ff0000;
+            background: rgba(255, 0, 0, 0.1);
+        }
+
+        .trivia-option.correct {
+            border-color: #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+        }
+
+        .trivia-option.wrong {
+            border-color: #ff0000;
+            background: rgba(255, 0, 0, 0.1);
+        }
+
+        .trivia-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .energy-monitor {
+            text-align: center;
+        }
+
+        .energy-display {
+            margin: 2rem 0;
+        }
+
+        .energy-bar {
+            width: 100%;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .energy-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff0000, #ffff00, #00ff00);
+            border-radius: 20px;
+            width: 85%;
+            transition: width 0.5s ease;
+        }
+
+        .energy-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .energy-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .energy-btn {
+            background: linear-gradient(45deg, #333, #555);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .energy-btn:hover {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            transform: translateY(-2px);
+        }
+
+        .energy-status {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .contest-timer {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .floating-car {
+                display: none;
+            }
+
+            .memory-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .drive-dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .drive-controls {
+                grid-template-columns: 1fr;
+            }
+
+            .energy-controls {
+                grid-template-columns: 1fr;
+            }
+
+            .car-configurator {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .preview-car {
+                font-size: 5rem;
+            }
+
+            .order-container {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">TESLA</div>
+            <ul class="nav-links">
+                <li><a href="#home" data-ru="Главная" data-en="Home">Главная</a></li>
+                <li><a href="#models" data-ru="Модели" data-en="Models">Модели</a></li>
+                <li><a href="#contest" data-ru="Конкурс" data-en="Contest">Конкурс</a></li>
+                <li><a href="#features" data-ru="Функции" data-en="Features">Функции</a></li>
+                <li><a href="#games" data-ru="Игры" data-en="Games">Игры</a></li>
+                <li><a href="#order" data-ru="Заказать" data-en="Order">Заказать</a></li>
+                <li><button class="lang-btn" onclick="toggleLanguage()">🌐 EN</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-car">🚗</div>
+        <div class="hero-content">
+            <h1>TESLA</h1>
+            <p>Будущее электромобилей уже здесь</p>
+            <button class="cta-button" onclick="scrollToSection('contest')">Участвовать в конкурсе</button>
+        </div>
+    </section>
+
+    <!-- Models Section -->
+    <section class="section" id="models">
+        <div class="container">
+            <h2>Наши Модели</h2>
+            <div class="models-grid">
+                <div class="model-card" onclick="showModelInfo('Model S')">
+                    <div class="model-icon">🏎️</div>
+                    <h3>Model S</h3>
+                    <p>Премиум седан с невероятной производительностью</p>
+                    <p><strong>0-100 км/ч: 2.1 сек</strong></p>
+                </div>
+                <div class="model-card" onclick="showModelInfo('Model 3')">
+                    <div class="model-icon">🚙</div>
+                    <h3>Model 3</h3>
+                    <p>Доступный электромобиль для всех</p>
+                    <p><strong>Запас хода: 614 км</strong></p>
+                </div>
+                <div class="model-card" onclick="showModelInfo('Model X')">
+                    <div class="model-icon">🚐</div>
+                    <h3>Model X</h3>
+                    <p>Роскошный SUV с крыльями сокола</p>
+                    <p><strong>7 мест, максимальная безопасность</strong></p>
+                </div>
+                <div class="model-card" onclick="showModelInfo('Cybertruck')">
+                    <div class="model-icon">🛻</div>
+                    <h3>Cybertruck</h3>
+                    <p>Футуристический пикап из нержавеющей стали</p>
+                    <p><strong>Грузоподъемность: 1.5 тонны</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contest Section -->
+    <section class="section" id="contest">
+        <div class="container">
+            <h2>🏆 Конкурс Tesla</h2>
+            <div class="contest-container">
+                <h3>Выиграй поездку на фабрику Tesla!</h3>
+                <p>Ответь на вопросы и получи шанс выиграть эксклюзивную экскурсию</p>
+                
+                <div class="contest-timer">
+                    <div class="timer-unit">
+                        <div class="timer-number" id="days">15</div>
+                        <div>Дней</div>
+                    </div>
+                    <div class="timer-unit">
+                        <div class="timer-number" id="hours">08</div>
+                        <div>Часов</div>
+                    </div>
+                    <div class="timer-unit">
+                        <div class="timer-number" id="minutes">42</div>
+                        <div>Минут</div>
+                    </div>
+                    <div class="timer-unit">
+                        <div class="timer-number" id="seconds">30</div>
+                        <div>Секунд</div>
+                    </div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-question" id="question">В каком году была основана Tesla?</div>
+                    <div class="quiz-options" id="options">
+                        <div class="quiz-option" onclick="selectOption(this, false)">2001</div>
+                        <div class="quiz-option" onclick="selectOption(this, true)">2003</div>
+                        <div class="quiz-option" onclick="selectOption(this, false)">2005</div>
+                        <div class="quiz-option" onclick="selectOption(this, false)">2008</div>
+                    </div>
+                    <button class="cta-button" onclick="nextQuestion()" id="nextBtn" style="display:none;">Следующий вопрос</button>
+                    <div id="score" style="margin-top: 1rem; font-size: 1.2rem;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <h2>Интерактивные Функции</h2>
+            <div class="feature-showcase">
+                <div class="feature-card" onclick="toggleAutopilot()">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Автопилот</h3>
+                    <p>Нажми для демонстрации</p>
+                    <div id="autopilot-status">Выключен</div>
+                </div>
+                <div class="feature-card" onclick="toggleSentry()">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Режим Охраны</h3>
+                    <p>Защита вашего автомобиля</p>
+                    <div id="sentry-status">Выключен</div>
+                </div>
+                <div class="feature-card" onclick="toggleClimate()">
+                    <div class="feature-icon">❄️</div>
+                    <h3>Климат-контроль</h3>
+                    <p>Умное управление температурой</p>
+                    <div id="climate-temp">22°C</div>
+                </div>
+                <div class="feature-card" onclick="chargingDemo()">
+                    <div class="feature-icon">🔋</div>
+                    <h3>Зарядка</h3>
+                    <p>Мониторинг батареи</p>
+                    <div id="battery-level">85%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Speed Test Game -->
+    <section class="section" id="game">
+        <div class="container">
+            <h2>🏁 Тест Скорости</h2>
+            <div class="speed-test">
+                <h3>Проверь реакцию Tesla!</h3>
+                <p>Нажми кнопку и посмотри, как быстро Tesla разгоняется</p>
+                
+                <div class="speed-track">
+                    <div class="speed-car" id="speedCar">🏎️</div>
+                </div>
+                
+                <div class="speed-controls">
+                    <button class="speed-btn" onclick="startSpeedTest()">Старт!</button>
+                    <button class="speed-btn" onclick="resetSpeedTest()">Сброс</button>
+                </div>
+                
+                <div id="speedResult" style="margin-top: 1rem; font-size: 1.2rem;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Order Section -->
+    <section class="section" id="order">
+        <div class="container">
+            <h2 data-ru="🚗 Заказать Tesla" data-en="🚗 Order Tesla">🚗 Заказать Tesla</h2>
+            
+            <div class="order-container">
+                <div class="car-configurator">
+                    <div class="car-preview">
+                        <div id="previewCar" class="preview-car">🚙</div>
+                        <div id="selectedSpecs" class="car-specs">Model 3 • Белый • Светлый • Базовый автопилот</div>
+                    </div>
+                    
+                    <div class="config-options">
+                        <div class="config-group">
+                            <label data-ru="Модель:" data-en="Model:">Модель:</label>
+                            <select id="carModel" onchange="updateCarPreview()">
+                                <option value="3" data-ru="Model 3 - Доступный седан" data-en="Model 3 - Affordable sedan">Model 3 - Доступный седан</option>
+                                <option value="S" data-ru="Model S - Премиум седан" data-en="Model S - Premium sedan">Model S - Премиум седан</option>
+                                <option value="X" data-ru="Model X - Роскошный SUV" data-en="Model X - Luxury SUV">Model X - Роскошный SUV</option>
+                                <option value="Y" data-ru="Model Y - Компактный SUV" data-en="Model Y - Compact SUV">Model Y - Компактный SUV</option>
+                            </select>
+                        </div>
+                        
+                        <div class="config-group">
+                            <label data-ru="Цвет:" data-en="Color:">Цвет:</label>
+                            <div class="color-options">
+                                <div class="color-option selected" data-color="white" onclick="selectColor('white')" style="background: white; border: 2px solid #ccc;"></div>
+                                <div class="color-option" data-color="black" onclick="selectColor('black')" style="background: black;"></div>
+                                <div class="color-option" data-color="red" onclick="selectColor('red')" style="background: red;"></div>
+                                <div class="color-option" data-color="blue" onclick="selectColor('blue')" style="background: blue;"></div>
+                                <div class="color-option" data-color="gray" onclick="selectColor('gray')" style="background: gray;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="config-group">
+                            <label data-ru="Интерьер:" data-en="Interior:">Интерьер:</label>
+                            <select id="interior" onchange="updateCarPreview()">
+                                <option value="light" data-ru="Светлый" data-en="Light">Светлый</option>
+                                <option value="dark" data-ru="Темный" data-en="Dark">Темный</option>
+                                <option value="premium" data-ru="Премиум" data-en="Premium">Премиум</option>
+                            </select>
+                        </div>
+                        
+                        <div class="config-group">
+                            <label data-ru="Автопилот:" data-en="Autopilot:">Автопилот:</label>
+                            <select id="autopilot" onchange="updateCarPreview()">
+                                <option value="basic" data-ru="Базовый автопилот" data-en="Basic Autopilot">Базовый автопилот</option>
+                                <option value="enhanced" data-ru="Расширенный автопилот (+$6,000)" data-en="Enhanced Autopilot (+$6,000)">Расширенный автопилот (+$6,000)</option>
+                                <option value="fsd" data-ru="Полное самоуправление (+$15,000)" data-en="Full Self-Driving (+$15,000)">Полное самоуправление (+$15,000)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="order-summary">
+                        <div class="price-display">
+                            <span data-ru="Итоговая цена:" data-en="Total Price:">Итоговая цена:</span>
+                            <span id="totalPrice" class="price">$38,990</span>
+                        </div>
+                        <button class="order-btn" onclick="placeOrder()" data-ru="🚗 Заказать Tesla" data-en="🚗 Order Tesla">🚗 Заказать Tesla</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Interactive Games Section -->
+    <section class="section" id="games">
+        <div class="container">
+            <h2>🎮 Интерактивные Игры</h2>
+            
+            <!-- Memory Game -->
+            <div class="game-container">
+                <h3>🧠 Игра Памяти Tesla</h3>
+                <p>Запомни последовательность моделей Tesla!</p>
+                <div class="memory-game">
+                    <div class="memory-sequence" id="memorySequence"></div>
+                    <div class="memory-controls">
+                        <button class="speed-btn" onclick="startMemoryGame()">Начать игру</button>
+                        <div id="memoryScore">Счет: 0</div>
+                    </div>
+                    <div class="memory-buttons" id="memoryButtons">
+                        <button class="memory-btn" data-model="S" onclick="memoryClick('S')">Model S 🏎️</button>
+                        <button class="memory-btn" data-model="3" onclick="memoryClick('3')">Model 3 🚙</button>
+                        <button class="memory-btn" data-model="X" onclick="memoryClick('X')">Model X 🚐</button>
+                        <button class="memory-btn" data-model="Y" onclick="memoryClick('Y')">Model Y 🚗</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tesla Calculator -->
+            <div class="game-container">
+                <h3>🧮 Калькулятор Экономии Tesla</h3>
+                <div class="calculator">
+                    <div class="calc-inputs">
+                        <label>Километров в день: <input type="number" id="dailyKm" value="50" min="1" max="500"></label>
+                        <label>Цена бензина (руб/л): <input type="number" id="gasPrice" value="55" min="30" max="100"></label>
+                        <label>Расход л/100км: <input type="number" id="consumption" value="8" min="4" max="20"></label>
+                    </div>
+                    <button class="speed-btn" onclick="calculateSavings()">Рассчитать экономию</button>
+                    <div id="savingsResult" class="calc-result"></div>
+                </div>
+            </div>
+
+            <!-- Virtual Test Drive -->
+            <div class="game-container">
+                <h3>🏁 Виртуальный Тест-Драйв</h3>
+                <div class="virtual-drive">
+                    <div class="drive-dashboard">
+                        <div class="dashboard-item">
+                            <span>Скорость</span>
+                            <div id="virtualSpeed">0 км/ч</div>
+                        </div>
+                        <div class="dashboard-item">
+                            <span>Батарея</span>
+                            <div id="virtualBattery">100%</div>
+                        </div>
+                        <div class="dashboard-item">
+                            <span>Режим</span>
+                            <div id="driveMode">Комфорт</div>
+                        </div>
+                    </div>
+                    <div class="drive-controls">
+                        <button class="drive-btn" onclick="accelerate()">⚡ Ускорение</button>
+                        <button class="drive-btn" onclick="brake()">🛑 Тормоз</button>
+                        <button class="drive-btn" onclick="changeDriveMode()">🔄 Режим</button>
+                        <button class="drive-btn" onclick="autopilotDemo()">🤖 Автопилот</button>
+                    </div>
+                    <div class="drive-track">
+                        <div class="virtual-car" id="virtualCar">🚗</div>
+                        <div class="road-lines"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tesla Trivia -->
+            <div class="game-container">
+                <h3>🎯 Tesla Викторина Pro</h3>
+                <div class="trivia-game">
+                    <div id="triviaQuestion" class="trivia-question">Нажми "Начать" для старта викторины!</div>
+                    <div class="trivia-options" id="triviaOptions"></div>
+                    <div class="trivia-controls">
+                        <button class="speed-btn" onclick="startTrivia()">Начать викторину</button>
+                        <div id="triviaScore">Правильных ответов: 0/0</div>
+                        <div id="triviaTimer">Время: 30</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Energy Monitor -->
+            <div class="game-container">
+                <h3>⚡ Монитор Энергии</h3>
+                <div class="energy-monitor">
+                    <div class="energy-display">
+                        <div class="energy-bar">
+                            <div class="energy-fill" id="energyFill"></div>
+                            <span class="energy-text" id="energyText">85%</span>
+                        </div>
+                    </div>
+                    <div class="energy-controls">
+                        <button class="energy-btn" onclick="startCharging()">🔌 Зарядка</button>
+                        <button class="energy-btn" onclick="useEnergy()">🚗 Поездка</button>
+                        <button class="energy-btn" onclick="solarCharge()">☀️ Солнечная зарядка</button>
+                    </div>
+                    <div id="energyStatus" class="energy-status">Готов к поездке</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Tesla. Все права защищены. Создано с ❤️ для будущего</p>
+        </div>
+    </footer>
+
+    <script>
+        // Particle System
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 5) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Smooth Scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Model Info
+        function showModelInfo(model) {
+            alert(`Подробная информация о ${model}:\n\n✨ Передовые технологии\n🔋 Электрическая мощность\n🌍 Экологичность\n🚀 Невероятная производительность\n\nСвяжитесь с нами для тест-драйва!`);
+        }
+
+        // Contest Timer
+        function updateTimer() {
+            const days = document.getElementById('days');
+            const hours = document.getElementById('hours');
+            const minutes = document.getElementById('minutes');
+            const seconds = document.getElementById('seconds');
+            
+            let d = parseInt(days.textContent);
+            let h = parseInt(hours.textContent);
+            let m = parseInt(minutes.textContent);
+            let s = parseInt(seconds.textContent);
+            
+            s--;
+            if (s < 0) {
+                s = 59;
+                m--;
+                if (m < 0) {
+                    m = 59;
+                    h--;
+                    if (h < 0) {
+                        h = 23;
+                        d--;
+                    }
+                }
+            }
+            
+            days.textContent = d.toString().padStart(2, '0');
+            hours.textContent = h.toString().padStart(2, '0');
+            minutes.textContent = m.toString().padStart(2, '0');
+            seconds.textContent = s.toString().padStart(2, '0');
+        }
+
+        // Quiz System
+        let currentQuestion = 0;
+        let score = 0;
+        const questions = [
+            {
+                question: "В каком году была основана Tesla?",
+                options: ["2001", "2003", "2005", "2008"],
+                correct: 1
+            },
+            {
+                question: "Кто является CEO Tesla?",
+                options: ["Илон Маск", "Джефф Безос", "Билл Гейтс", "Тим Кук"],
+                correct: 0
+            },
+            {
+                question: "Какая максимальная скорость Model S Plaid?",
+                options: ["250 км/ч", "300 км/ч", "322 км/ч", "350 км/ч"],
+                correct: 2
+            }
+        ];
+
+        function selectOption(element, isCorrect) {
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            if (isCorrect) {
+                score++;
+                element.style.background = 'rgba(0, 255, 0, 0.2)';
+            } else {
+                element.style.background = 'rgba(255, 0, 0, 0.2)';
+            }
+            
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                const q = questions[currentQuestion];
+                document.getElementById('question').textContent = q.question;
+                const optionsContainer = document.getElementById('options');
+                optionsContainer.innerHTML = '';
+                
+                q.options.forEach((option, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'quiz-option';
+                    div.textContent = option;
+                    div.onclick = () => selectOption(div, index === q.correct);
+                    optionsContainer.appendChild(div);
+                });
+                
+                document.getElementById('nextBtn').style.display = 'none';
+            } else {
+                document.getElementById('score').innerHTML = `
+                    <h3>🎉 Конкурс завершен!</h3>
+                    <p>Ваш результат: ${score}/${questions.length}</p>
+                    <p>${score === questions.length ? 'Отлично! Вы настоящий эксперт Tesla!' : 'Хороший результат! Изучайте Tesla дальше!'}</p>
+                `;
+                document.getElementById('nextBtn').style.display = 'none';
+            }
+        }
+
+        // Interactive Features
+        function toggleAutopilot() {
+            const status = document.getElementById('autopilot-status');
+            const isOn = status.textContent === 'Включен';
+            status.textContent = isOn ? 'Выключен' : 'Включен';
+            status.style.color = isOn ? '#ff0000' : '#00ff00';
+            
+            if (!isOn) {
+                alert('🤖 Автопилот активирован!\n\n✅ Камеры включены\n✅ Радары активны\n✅ Нейросеть обрабатывает данные\n\nВаш Tesla готов к автономному вождению!');
+            }
+        }
+
+        function toggleSentry() {
+            const status = document.getElementById('sentry-status');
+            const isOn = status.textContent === 'Включен';
+            status.textContent = isOn ? 'Выключен' : 'Включен';
+            status.style.color = isOn ? '#ff0000' : '#00ff00';
+            
+            if (!isOn) {
+                alert('🛡️ Режим охраны активирован!\n\n📹 Камеры записывают\n🚨 Датчики активны\n📱 Уведомления на телефон\n\nВаш Tesla под защитой!');
+            }
+        }
+
+        function toggleClimate() {
+            const temp = document.getElementById('climate-temp');
+            const temps = ['18°C', '20°C', '22°C', '24°C', '26°C'];
+            const currentIndex = temps.indexOf(temp.textContent);
+            const nextIndex = (currentIndex + 1) % temps.length;
+            temp.textContent = temps[nextIndex];
+            
+            alert(`❄️ Климат-контроль настроен на ${temps[nextIndex]}\n\n🌡️ Температура регулируется\n💨 Вентиляция оптимизирована\n🔋 Энергопотребление минимизировано`);
+        }
+
+        function chargingDemo() {
+            const battery = document.getElementById('battery-level');
+            let level = parseInt(battery.textContent);
+            
+            const interval = setInterval(() => {
+                level += 1;
+                battery.textContent = level + '%';
+                battery.style.color = level > 90 ? '#00ff00' : '#ffff00';
+                
+                if (level >= 100) {
+                    clearInterval(interval);
+                    alert('🔋 Зарядка завершена!\n\n✅ Батарея заряжена на 100%\n⚡ Готов к поездке\n🌍 Запас хода: 614 км');
+                    setTimeout(() => {
+                        battery.textContent = '85%';
+                        battery.style.color = 'white';
+                    }, 3000);
+                }
+            }, 100);
+        }
+
+        // Speed Test Game
+        function startSpeedTest() {
+            const car = document.getElementById('speedCar');
+            const result = document.getElementById('speedResult');
+            
+            car.style.left = '0%';
+            result.textContent = 'Приготовься... 3... 2... 1...';
+            
+            setTimeout(() => {
+                const startTime = Date.now();
+                car.style.left = 'calc(100% - 60px)';
+                
+                setTimeout(() => {
+                    const endTime = Date.now();
+                    const time = ((endTime - startTime) / 1000).toFixed(1);
+                    result.innerHTML = `
+                        🏁 Результат: ${time} секунд<br>
+                        🚀 Скорость: ${(100 / time * 3.6).toFixed(0)} км/ч<br>
+                        ${time < 2.5 ? '🏆 Отличный результат!' : time < 3.5 ? '👍 Хорошо!' : '💪 Можно лучше!'}
+                    `;
+                }, 2000);
+            }, 3000);
+        }
+
+        function resetSpeedTest() {
+            const car = document.getElementById('speedCar');
+            const result = document.getElementById('speedResult');
+            car.style.left = '0%';
+            result.textContent = '';
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(0, 0, 0, 0.95)';
+            } else {
+                header.style.background = 'rgba(0, 0, 0, 0.9)';
+            }
+        });
+
+        // Language System
+        let currentLanguage = 'ru';
+        
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'ru' ? 'en' : 'ru';
+            const langBtn = document.querySelector('.lang-btn');
+            langBtn.textContent = currentLanguage === 'ru' ? '🌐 EN' : '🌐 RU';
+            
+            // Update all elements with language data
+            document.querySelectorAll('[data-en][data-ru]').forEach(element => {
+                if (element.tagName === 'OPTION') {
+                    element.textContent = element.getAttribute(`data-${currentLanguage}`);
+                } else {
+                    element.textContent = element.getAttribute(`data-${currentLanguage}`);
+                }
+            });
+            
+            // Toggle theme when switching to English
+            if (currentLanguage === 'en') {
+                document.body.classList.add('theme-light');
+            } else {
+                document.body.classList.remove('theme-light');
+            }
+            
+            // Update car preview
+            updateCarPreview();
+        }
+
+        // Car Order System
+        let selectedColor = 'white';
+        let carConfig = {
+            model: '3',
+            color: 'white',
+            interior: 'light',
+            autopilot: 'basic'
+        };
+
+        const modelPrices = {
+            'S': 94990,
+            '3': 38990,
+            'X': 109990,
+            'Y': 52990
+        };
+
+        const autopilotPrices = {
+            'basic': 0,
+            'enhanced': 6000,
+            'fsd': 15000
+        };
+
+        const modelEmojisOrder = {
+            'S': '🏎️',
+            '3': '🚙', 
+            'X': '🚐',
+            'Y': '🚗'
+        };
+
+        const colorFilters = {
+            'white': 'brightness(1.2)',
+            'black': 'brightness(0.3)',
+            'red': 'hue-rotate(0deg) saturate(2)',
+            'blue': 'hue-rotate(240deg) saturate(1.5)',
+            'gray': 'brightness(0.7) saturate(0.5)'
+        };
+
+        function selectColor(color) {
+            selectedColor = color;
+            carConfig.color = color;
+            
+            // Update color selection UI
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            document.querySelector(`[data-color="${color}"]`).classList.add('selected');
+            
+            updateCarPreview();
+        }
+
+        function updateCarPreview() {
+            const model = document.getElementById('carModel').value;
+            const interior = document.getElementById('interior').value;
+            const autopilot = document.getElementById('autopilot').value;
+            
+            carConfig.model = model;
+            carConfig.interior = interior;
+            carConfig.autopilot = autopilot;
+            
+            // Update car emoji and color
+            const previewCar = document.getElementById('previewCar');
+            previewCar.textContent = modelEmojisOrder[model];
+            previewCar.style.filter = colorFilters[selectedColor];
+            
+            // Update specifications
+            const colorNames = {
+                'white': currentLanguage === 'en' ? 'White' : 'Белый',
+                'black': currentLanguage === 'en' ? 'Black' : 'Черный', 
+                'red': currentLanguage === 'en' ? 'Red' : 'Красный',
+                'blue': currentLanguage === 'en' ? 'Blue' : 'Синий',
+                'gray': currentLanguage === 'en' ? 'Gray' : 'Серый'
+            };
+            
+            const interiorNames = {
+                'light': currentLanguage === 'en' ? 'Light' : 'Светлый',
+                'dark': currentLanguage === 'en' ? 'Dark' : 'Темный',
+                'premium': currentLanguage === 'en' ? 'Premium' : 'Премиум'
+            };
+            
+            const autopilotNames = {
+                'basic': currentLanguage === 'en' ? 'Basic Autopilot' : 'Базовый автопилот',
+                'enhanced': currentLanguage === 'en' ? 'Enhanced Autopilot' : 'Расширенный автопилот',
+                'fsd': currentLanguage === 'en' ? 'Full Self-Driving' : 'Полное самоуправление'
+            };
+            
+            const specs = `Model ${model} • ${colorNames[selectedColor]} • ${interiorNames[interior]} • ${autopilotNames[autopilot]}`;
+            document.getElementById('selectedSpecs').textContent = specs;
+            
+            // Calculate total price
+            const totalPrice = modelPrices[model] + autopilotPrices[autopilot];
+            document.getElementById('totalPrice').textContent = `$${totalPrice.toLocaleString()}`;
+        }
+
+        function placeOrder() {
+            const totalPrice = modelPrices[carConfig.model] + autopilotPrices[carConfig.autopilot];
+            
+            const orderSummary = currentLanguage === 'en' ? 
+                `🎉 Order Placed Successfully!\n\nYour Tesla Configuration:\n• Model ${carConfig.model}\n• Color: ${carConfig.color}\n• Interior: ${carConfig.interior}\n• Autopilot: ${carConfig.autopilot}\n\nTotal: $${totalPrice.toLocaleString()}\n\nEstimated delivery: 4-8 weeks\nThank you for choosing Tesla!` :
+                `🎉 Заказ успешно оформлен!\n\nВаша конфигурация Tesla:\n• Model ${carConfig.model}\n• Цвет: ${carConfig.color}\n• Интерьер: ${carConfig.interior}\n• Автопилот: ${carConfig.autopilot}\n\nИтого: $${totalPrice.toLocaleString()}\n\nОжидаемая доставка: 4-8 недель\nСпасибо за выбор Tesla!`;
+            
+            alert(orderSummary);
+            
+            // Celebration effect
+            createCelebrationEffect();
+        }
+
+        function createCelebrationEffect() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.background = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'][Math.floor(Math.random() * 5)];
+                confetti.style.zIndex = '9999';
+                confetti.style.animation = 'confetti 3s linear forwards';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            setInterval(updateTimer, 1000);
+            selectColor('white'); // Set default color
+            updateCarPreview(); // Initialize preview
+        });
+
+        // Add click effects
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('cta-button') || e.target.classList.contains('speed-btn')) {
+                const ripple = document.createElement('div');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255, 255, 255, 0.6)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s linear';
+                ripple.style.left = (e.clientX - e.target.offsetLeft) + 'px';
+                ripple.style.top = (e.clientY - e.target.offsetTop) + 'px';
+                ripple.style.width = ripple.style.height = '20px';
+                
+                e.target.style.position = 'relative';
+                e.target.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            }
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+            @keyframes confetti {
+                0% {
+                    transform: translateY(-10px) rotateZ(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(100vh) rotateZ(720deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Memory Game
+        let memorySequence = [];
+        let playerSequence = [];
+        let memoryLevel = 1;
+        let memoryScore = 0;
+        let isMemoryPlaying = false;
+
+        const models = ['S', '3', 'X', 'Y'];
+        const modelEmojis = {'S': '🏎️', '3': '🚙', 'X': '🚐', 'Y': '🚗'};
+
+        function startMemoryGame() {
+            memorySequence = [];
+            playerSequence = [];
+            memoryLevel = 1;
+            memoryScore = 0;
+            isMemoryPlaying = true;
+            document.getElementById('memoryScore').textContent = `Счет: ${memoryScore}`;
+            nextMemoryLevel();
+        }
+
+        function nextMemoryLevel() {
+            playerSequence = [];
+            const newModel = models[Math.floor(Math.random() * models.length)];
+            memorySequence.push(newModel);
+            showMemorySequence();
+        }
+
+        function showMemorySequence() {
+            const sequenceDiv = document.getElementById('memorySequence');
+            let index = 0;
+            
+            const interval = setInterval(() => {
+                if (index < memorySequence.length) {
+                    const model = memorySequence[index];
+                    sequenceDiv.textContent = `Model ${model} ${modelEmojis[model]}`;
+                    sequenceDiv.style.background = 'rgba(255, 0, 0, 0.3)';
+                    
+                    setTimeout(() => {
+                        sequenceDiv.style.background = 'rgba(255, 0, 0, 0.1)';
+                        sequenceDiv.textContent = '...';
+                    }, 800);
+                    
+                    index++;
+                } else {
+                    clearInterval(interval);
+                    sequenceDiv.textContent = 'Повтори последовательность!';
+                }
+            }, 1200);
+        }
+
+        function memoryClick(model) {
+            if (!isMemoryPlaying) return;
+            
+            playerSequence.push(model);
+            const btn = document.querySelector(`[data-model="${model}"]`);
+            btn.classList.add('active');
+            setTimeout(() => btn.classList.remove('active'), 200);
+            
+            const currentIndex = playerSequence.length - 1;
+            
+            if (playerSequence[currentIndex] !== memorySequence[currentIndex]) {
+                // Wrong answer
+                alert(`Игра окончена! Ваш счет: ${memoryScore}`);
+                isMemoryPlaying = false;
+                return;
+            }
+            
+            if (playerSequence.length === memorySequence.length) {
+                // Level completed
+                memoryScore++;
+                memoryLevel++;
+                document.getElementById('memoryScore').textContent = `Счет: ${memoryScore}`;
+                
+                setTimeout(() => {
+                    if (memoryScore >= 10) {
+                        alert('🏆 Поздравляем! Вы мастер памяти Tesla!');
+                        isMemoryPlaying = false;
+                    } else {
+                        nextMemoryLevel();
+                    }
+                }, 1000);
+            }
+        }
+
+        // Calculator
+        function calculateSavings() {
+            const dailyKm = parseFloat(document.getElementById('dailyKm').value);
+            const gasPrice = parseFloat(document.getElementById('gasPrice').value);
+            const consumption = parseFloat(document.getElementById('consumption').value);
+            
+            const dailyGasCost = (dailyKm / 100) * consumption * gasPrice;
+            const monthlyGasCost = dailyGasCost * 30;
+            const yearlyGasCost = dailyGasCost * 365;
+            
+            const electricityCost = dailyKm * 0.15 * 6; // примерно 6 руб за кВт*ч
+            const monthlyElectricCost = electricityCost * 30;
+            const yearlyElectricCost = electricityCost * 365;
+            
+            const monthlySavings = monthlyGasCost - monthlyElectricCost;
+            const yearlySavings = yearlyGasCost - yearlyElectricCost;
+            
+            document.getElementById('savingsResult').innerHTML = `
+                <h4>💰 Ваша экономия с Tesla:</h4>
+                <p><strong>В месяц:</strong> ${monthlySavings.toFixed(0)} руб</p>
+                <p><strong>В год:</strong> ${yearlySavings.toFixed(0)} руб</p>
+                <p><strong>За 5 лет:</strong> ${(yearlySavings * 5).toFixed(0)} руб</p>
+                <p style="color: #00ff00; margin-top: 1rem;">
+                    🌱 Плюс вы спасете планету от ${(dailyKm * 365 * consumption / 100 * 2.3 / 1000).toFixed(1)} тонн CO₂ в год!
+                </p>
+            `;
+        }
+
+        // Virtual Test Drive
+        let virtualSpeed = 0;
+        let virtualBattery = 100;
+        let driveMode = 'Комфорт';
+        let isAutopilotActive = false;
+
+        function accelerate() {
+            if (virtualBattery > 0) {
+                virtualSpeed = Math.min(virtualSpeed + 20, 250);
+                virtualBattery = Math.max(virtualBattery - 2, 0);
+                updateDashboard();
+                
+                const car = document.getElementById('virtualCar');
+                const progress = (virtualSpeed / 250) * 80;
+                car.style.left = progress + '%';
+            }
+        }
+
+        function brake() {
+            virtualSpeed = Math.max(virtualSpeed - 30, 0);
+            virtualBattery = Math.min(virtualBattery + 1, 100); // рекуперация
+            updateDashboard();
+            
+            const car = document.getElementById('virtualCar');
+            const progress = (virtualSpeed / 250) * 80;
+            car.style.left = progress + '%';
+        }
+
+        function changeDriveMode() {
+            const modes = ['Комфорт', 'Спорт', 'Эко', 'Безумный'];
+            const currentIndex = modes.indexOf(driveMode);
+            driveMode = modes[(currentIndex + 1) % modes.length];
+            updateDashboard();
+            
+            const modeEffects = {
+                'Комфорт': 'Плавное ускорение и торможение',
+                'Спорт': 'Максимальная производительность!',
+                'Эко': 'Экономия энергии батареи',
+                'Безумный': '🚀 LUDICROUS MODE ACTIVATED!'
+            };
+            
+            alert(`Режим "${driveMode}": ${modeEffects[driveMode]}`);
+        }
+
+        function autopilotDemo() {
+            isAutopilotActive = !isAutopilotActive;
+            
+            if (isAutopilotActive) {
+                alert('🤖 Автопилот включен!\n\n✅ Камеры активны\n✅ Радары работают\n✅ ИИ управляет автомобилем');
+                
+                // Автоматическое поддержание скорости
+                const autopilotInterval = setInterval(() => {
+                    if (!isAutopilotActive) {
+                        clearInterval(autopilotInterval);
+                        return;
+                    }
+                    
+                    if (virtualSpeed < 60) {
+                        virtualSpeed = Math.min(virtualSpeed + 5, 60);
+                    } else if (virtualSpeed > 60) {
+                        virtualSpeed = Math.max(virtualSpeed - 5, 60);
+                    }
+                    
+                    virtualBattery = Math.max(virtualBattery - 0.5, 0);
+                    updateDashboard();
+                    
+                    const car = document.getElementById('virtualCar');
+                    const progress = (virtualSpeed / 250) * 80;
+                    car.style.left = progress + '%';
+                }, 1000);
+            } else {
+                alert('🤖 Автопилот выключен. Управление передано водителю.');
+            }
+        }
+
+        function updateDashboard() {
+            document.getElementById('virtualSpeed').textContent = virtualSpeed + ' км/ч';
+            document.getElementById('virtualBattery').textContent = virtualBattery + '%';
+            document.getElementById('driveMode').textContent = driveMode;
+            
+            // Цветовая индикация батареи
+            const batteryElement = document.getElementById('virtualBattery');
+            if (virtualBattery > 50) {
+                batteryElement.style.color = '#00ff00';
+            } else if (virtualBattery > 20) {
+                batteryElement.style.color = '#ffff00';
+            } else {
+                batteryElement.style.color = '#ff0000';
+            }
+        }
+
+        // Tesla Trivia Pro
+        let triviaQuestions = [
+            {
+                question: "Какая максимальная мощность Tesla Model S Plaid?",
+                options: ["670 л.с.", "1020 л.с.", "1100 л.с.", "1200 л.с."],
+                correct: 1
+            },
+            {
+                question: "В каком году Tesla выпустила первый Roadster?",
+                options: ["2006", "2008", "2010", "2012"],
+                correct: 1
+            },
+            {
+                question: "Сколько камер в системе автопилота Tesla?",
+                options: ["6", "8", "10", "12"],
+                correct: 1
+            },
+            {
+                question: "Какой запас хода у Tesla Model S Long Range?",
+                options: ["500 км", "614 км", "700 км", "800 км"],
+                correct: 1
+            },
+            {
+                question: "Как называется завод Tesla в Китае?",
+                options: ["Gigafactory 1", "Gigafactory 3", "Gigafactory Shanghai", "Tesla China"],
+                correct: 1
+            }
+        ];
+
+        let currentTriviaQuestion = 0;
+        let triviaScore = 0;
+        let triviaTimer = 30;
+        let triviaInterval;
+
+        function startTrivia() {
+            currentTriviaQuestion = 0;
+            triviaScore = 0;
+            triviaTimer = 30;
+            showTriviaQuestion();
+            
+            triviaInterval = setInterval(() => {
+                triviaTimer--;
+                document.getElementById('triviaTimer').textContent = `Время: ${triviaTimer}`;
+                
+                if (triviaTimer <= 0) {
+                    endTrivia();
+                }
+            }, 1000);
+        }
+
+        function showTriviaQuestion() {
+            if (currentTriviaQuestion >= triviaQuestions.length) {
+                endTrivia();
+                return;
+            }
+            
+            const question = triviaQuestions[currentTriviaQuestion];
+            document.getElementById('triviaQuestion').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('triviaOptions');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const div = document.createElement('div');
+                div.className = 'trivia-option';
+                div.textContent = option;
+                div.onclick = () => selectTriviaOption(div, index === question.correct);
+                optionsContainer.appendChild(div);
+            });
+            
+            document.getElementById('triviaScore').textContent = `Правильных ответов: ${triviaScore}/${currentTriviaQuestion}`;
+        }
+
+        function selectTriviaOption(element, isCorrect) {
+            document.querySelectorAll('.trivia-option').forEach(opt => {
+                opt.onclick = null;
+                if (opt === element) {
+                    opt.classList.add(isCorrect ? 'correct' : 'wrong');
+                }
+            });
+            
+            if (isCorrect) {
+                triviaScore++;
+                triviaTimer += 5; // бонусное время
+            }
+            
+            currentTriviaQuestion++;
+            
+            setTimeout(() => {
+                showTriviaQuestion();
+            }, 1500);
+        }
+
+        function endTrivia() {
+            clearInterval(triviaInterval);
+            const percentage = Math.round((triviaScore / triviaQuestions.length) * 100);
+            
+            let message = `🎯 Викторина завершена!\n\nВаш результат: ${triviaScore}/${triviaQuestions.length} (${percentage}%)\n\n`;
+            
+            if (percentage >= 80) {
+                message += '🏆 Отлично! Вы настоящий эксперт Tesla!';
+            } else if (percentage >= 60) {
+                message += '👍 Хорошо! Продолжайте изучать Tesla!';
+            } else {
+                message += '📚 Есть что изучить! Попробуйте еще раз!';
+            }
+            
+            alert(message);
+            
+            document.getElementById('triviaQuestion').textContent = 'Нажми "Начать" для новой викторины!';
+            document.getElementById('triviaOptions').innerHTML = '';
+            document.getElementById('triviaTimer').textContent = 'Время: 30';
+        }
+
+        // Energy Monitor
+        let currentEnergy = 85;
+        let isCharging = false;
+
+        function startCharging() {
+            if (isCharging) return;
+            
+            isCharging = true;
+            document.getElementById('energyStatus').textContent = '🔌 Зарядка...';
+            
+            const chargingInterval = setInterval(() => {
+                currentEnergy = Math.min(currentEnergy + 2, 100);
+                updateEnergyDisplay();
+                
+                if (currentEnergy >= 100) {
+                    clearInterval(chargingInterval);
+                    isCharging = false;
+                    document.getElementById('energyStatus').textContent = '✅ Зарядка завершена!';
+                    
+                    setTimeout(() => {
+                        document.getElementById('energyStatus').textContent = 'Готов к поездке';
+                    }, 3000);
+                }
+            }, 200);
+        }
+
+        function useEnergy() {
+            if (currentEnergy > 10) {
+                currentEnergy = Math.max(currentEnergy - 15, 0);
+                updateEnergyDisplay();
+                
+                if (currentEnergy <= 20) {
+                    document.getElementById('energyStatus').textContent = '⚠️ Низкий заряд батареи!';
+                } else {
+                    document.getElementById('energyStatus').textContent = '🚗 Поездка завершена';
+                    setTimeout(() => {
+                        document.getElementById('energyStatus').textContent = 'Готов к поездке';
+                    }, 2000);
+                }
+            } else {
+                alert('⚠️ Недостаточно энергии для поездки! Требуется зарядка.');
+            }
+        }
+
+        function solarCharge() {
+            document.getElementById('energyStatus').textContent = '☀️ Солнечная зарядка активна';
+            
+            const solarInterval = setInterval(() => {
+                currentEnergy = Math.min(currentEnergy + 1, 100);
+                updateEnergyDisplay();
+                
+                if (currentEnergy >= 100) {
+                    clearInterval(solarInterval);
+                    document.getElementById('energyStatus').textContent = '🌞 Солнечная зарядка завершена!';
+                    
+                    setTimeout(() => {
+                        document.getElementById('energyStatus').textContent = 'Готов к поездке';
+                    }, 3000);
+                }
+            }, 500);
+            
+            // Остановить через 10 секунд
+            setTimeout(() => {
+                clearInterval(solarInterval);
+                if (document.getElementById('energyStatus').textContent.includes('Солнечная зарядка активна')) {
+                    document.getElementById('energyStatus').textContent = 'Готов к поездке';
+                }
+            }, 10000);
+        }
+
+        function updateEnergyDisplay() {
+            const energyFill = document.getElementById('energyFill');
+            const energyText = document.getElementById('energyText');
+            
+            energyFill.style.width = currentEnergy + '%';
+            energyText.textContent = currentEnergy + '%';
+            
+            // Изменение цвета в зависимости от уровня
+            if (currentEnergy > 60) {
+                energyFill.style.background = 'linear-gradient(90deg, #00ff00, #ffff00)';
+            } else if (currentEnergy > 30) {
+                energyFill.style.background = 'linear-gradient(90deg, #ffff00, #ff8800)';
+            } else {
+                energyFill.style.background = 'linear-gradient(90deg, #ff0000, #ff4400)';
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9801cdf1f6c582ad',t:'MTc1ODA0MDgxNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
